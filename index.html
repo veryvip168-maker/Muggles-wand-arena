@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic Defense v1.0</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1920" height="1080"></canvas>
+    <div id="overlay" class="overlay"></div>
+  </div>
+
+  <!-- 啟動失敗診斷：若資源載入異常，顯示明確提示而不是一片空白 -->
+  <script>
+    (function () {
+      // 沉浸感：禁用右鍵選單與開發者快捷鍵
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'F12') { e.preventDefault(); return; }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'C' || e.key === 'c' || e.key === 'J' || e.key === 'j')) { e.preventDefault(); }
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u')) { e.preventDefault(); }
+      });
+
+      window.__bootError = '';
+      window.addEventListener('error', function (e) {
+        if (e && e.message) window.__bootError += e.message + ' ';
+      }, true);
+      setTimeout(function () {
+        if (window.__game) return; // 遊戲已成功啟動
+        var o = document.getElementById('overlay');
+        if (!o) return;
+        var detail = window.__bootError ? '<p class="hint">錯誤訊息：' + String(window.__bootError).slice(0, 300).replace(/</g, '&lt;') + '</p>' : '';
+        o.classList.remove('hidden');
+        o.innerHTML =
+          '<div class="panel">' +
+          '<h2>載入失敗</h2>' +
+          '<p class="tagline">資源載入異常，請重新啟動程式。</p>' +
+          detail +
+          '</div>';
+      }, 3000);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

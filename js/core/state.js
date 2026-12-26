@@ -1,0 +1,6 @@
+export const STATE = {
+  TITLE: 'TITLE',
+  PLAYING: 'PLAYING',
+  PAUSED: 'PAUSED',
+  SETTLEMENT: 'SETTLEMENT',
+};
